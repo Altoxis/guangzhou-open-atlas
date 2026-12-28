@@ -1,0 +1,1 @@
+const fs=require('node:fs'),path=require('node:path'),{hero}=require('../src/hero'),t=require('../data/fictional-tile.json'),s=require('../data/style-v1.json');for(const night of [false,true])fs.writeFileSync(path.join(__dirname,'../demo/art-'+(night?'night':'day')+'.svg'),hero(t,s,night));console.log('Rendered shared-profile synthetic diorama artwork.')

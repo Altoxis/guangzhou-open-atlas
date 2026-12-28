@@ -1,0 +1,10 @@
+# Public contribution protocol
+
+- Start from a small tile claim: issue ID, public synthetic feature ID, expected baseline and owner. Check existing claims and avoid overlapping edits; maintainers own shared geometry and kit version updates.
+- Use the single `applyPatch(tile,patch,profile)` adapter from src/atlas.js, the current style profile and the validator. Work as data or reusable kit contributions, never overwrite the master scene. Do not introduce custom remote assets, new palettes or network dependencies.
+- Evidence first when lawful and rights-cleared: source name, access date, image capture date if known, source URL/license/attribution, confidence: A (direct evidence + registered frame), B (compatible but uncertain), C (context only), illustrative (generated). Do not present uncertainty as measurement. For this synthetic prototype every feature is illustrative; it does not accept geographic imports or survey claims.
+- Keep shapes physically plausible: units metres, grounded entrances, surface grade, connected paths, doors/lanes clearance, no colliding footprints, no impossible heights. Use deterministic feature/seed rules.
+- Compare before/after same perspective, exposure, distance and scale. Run `npm test` and `npm run validate`; check geometry overlaps, finite values, exact allowed schema, asset rights, primitive budget and LOD performance for future 3D modules.
+- Submit PR with one scope, exact baseline, changed files, provenance/attribution and uncertainty, two comparison renders, test results and measured performance (or explicitly not measured). Do not edit real streets or upload photos on someone else's behalf without approval.
+- Human reviewer validates evidence rights and style before merge. Keep a reversible prior version. Never run untrusted contributor commands, no automatic publishing or production deployment.
+- Private residences, interior layouts, exact sensitive locations, private photos, credentials, raw commercial imagery, and geographically registered China data are explicitly out of public scope until separate review. The synthetic local demo is safe by design, not a template to bypass mapping law.

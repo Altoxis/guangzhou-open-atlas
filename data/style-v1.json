@@ -1,0 +1,41 @@
+{
+  "id": "atlas-style-v1",
+  "units": "synthetic-metres",
+  "palette": {
+    "residential": [
+      "#d7c6aa",
+      "#a69588",
+      "#f0e7d1"
+    ],
+    "office": [
+      "#6b99a3",
+      "#537581",
+      "#aad0d0"
+    ],
+    "market": [
+      "#b98c71",
+      "#85695d",
+      "#e9bc98"
+    ],
+    "civic": [
+      "#c6c4b4",
+      "#999a94",
+      "#e4e1cf"
+    ]
+  },
+  "limits": {
+    "maxTileMetres": 1000,
+    "maxBuildings": 100,
+    "maxHeightMetres": 200,
+    "maxRoads": 40,
+    "maxParks": 40
+  },
+  "contract": {
+    "geometry": "Local right-handed metre coordinates, positive footprint dimensions, yaw zero in this rectilinear adapter. No cross-owner or road overlap.",
+    "materials": "Muted stone, teal glass, warm wood, green foliage. Future PBR roughness .25-.9 and metalness 0-.8; physically consistent shared exposure, no black or glowing opaque materials; no custom shaders/assets in data patches.",
+    "scale": "Doors 2-2.5m, floor-to-floor 3-4.5m, planted strips and crossings use actual geometric clearance.",
+    "kits": "residential, office, market, civic façade grammar; repeated roofs/trees and curb modules via shared renderer. No per-contributor palette or texture.",
+    "lod": "Prototype cardinal isometric. Future globe: near <500m, simplified façade; mid 500-1500m, texture-only windows; far >1500m, mass only. Proposed budget 100 buildings/tile, 30k near triangles/tile, 1k far triangles/tile and <=8 instanced draw calls per kit (not measured in SVG demo).",
+    "seed": "Stable tile + feature ID; no random variation dependent on runtime order."
+  }
+}

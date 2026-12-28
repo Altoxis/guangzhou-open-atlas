@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "tileId": "fictional-grid-01",
+  "styleId": "atlas-style-v1",
+  "owner": "tile-steward",
+  "claim": "demo-park-edge",
+  "baseFeatureId": "b3",
+  "operation": "replace-height",
+  "height": 900,
+  "confidence": "verified",
+  "source": {
+    "kind": "procedural",
+    "id": "original-demo",
+    "note": "Invalid claim of certainty"
+  }
+}

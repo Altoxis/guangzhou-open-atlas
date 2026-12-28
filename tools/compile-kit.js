@@ -1,0 +1,1 @@
+const fs=require('node:fs'),A=require('../src/atlas'),t=require('../data/fictional-tile.json'),s=require('../data/style-v1.json');try{const p=JSON.parse(fs.readFileSync(process.argv[2]||'data/contribution-accepted.json','utf8'));console.log(JSON.stringify(A.compileKit(t,p,s),null,2))}catch(e){console.error(e.message);process.exit(1)}

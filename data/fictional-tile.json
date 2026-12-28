@@ -1,0 +1,263 @@
+{
+  "version": 1,
+  "id": "fictional-grid-01",
+  "name": "Jade Harbor",
+  "units": "synthetic-metres",
+  "extent": 240,
+  "fictional": true,
+  "source": {
+    "id": "original-demo",
+    "kind": "procedural",
+    "rights": "original synthetic demo; MIT"
+  },
+  "roads": [
+    {
+      "id": "r1",
+      "x": 0,
+      "y": 73,
+      "w": 240,
+      "d": 14
+    },
+    {
+      "id": "r2",
+      "x": 0,
+      "y": 153,
+      "w": 240,
+      "d": 14
+    },
+    {
+      "id": "r3",
+      "x": 73,
+      "y": 0,
+      "w": 14,
+      "d": 240
+    },
+    {
+      "id": "r4",
+      "x": 153,
+      "y": 0,
+      "w": 14,
+      "d": 240
+    }
+  ],
+  "buildings": [
+    {
+      "id": "b1",
+      "x": 9,
+      "y": 10,
+      "w": 25,
+      "d": 25,
+      "h": 50,
+      "use": "residential",
+      "confidence": "illustrative",
+      "sourceId": "original-demo"
+    },
+    {
+      "id": "b2",
+      "x": 42,
+      "y": 11,
+      "w": 22,
+      "d": 38,
+      "h": 30,
+      "use": "office",
+      "confidence": "illustrative",
+      "sourceId": "original-demo"
+    },
+    {
+      "id": "b3",
+      "x": 96,
+      "y": 11,
+      "w": 45,
+      "d": 29,
+      "h": 65,
+      "use": "office",
+      "confidence": "illustrative",
+      "sourceId": "original-demo"
+    },
+    {
+      "id": "b4",
+      "x": 178,
+      "y": 12,
+      "w": 44,
+      "d": 26,
+      "h": 35,
+      "use": "market",
+      "confidence": "illustrative",
+      "sourceId": "original-demo"
+    },
+    {
+      "id": "b5",
+      "x": 18,
+      "y": 102,
+      "w": 42,
+      "d": 34,
+      "h": 24,
+      "use": "civic",
+      "confidence": "illustrative",
+      "sourceId": "original-demo"
+    },
+    {
+      "id": "b6",
+      "x": 100,
+      "y": 98,
+      "w": 39,
+      "d": 42,
+      "h": 96,
+      "use": "residential",
+      "confidence": "illustrative",
+      "sourceId": "original-demo"
+    },
+    {
+      "id": "b7",
+      "x": 179,
+      "y": 101,
+      "w": 42,
+      "d": 42,
+      "h": 44,
+      "use": "residential",
+      "confidence": "illustrative",
+      "sourceId": "original-demo"
+    },
+    {
+      "id": "b8",
+      "x": 9,
+      "y": 180,
+      "w": 26,
+      "d": 48,
+      "h": 31,
+      "use": "market",
+      "confidence": "illustrative",
+      "sourceId": "original-demo"
+    },
+    {
+      "id": "b9",
+      "x": 43,
+      "y": 180,
+      "w": 23,
+      "d": 48,
+      "h": 55,
+      "use": "residential",
+      "confidence": "illustrative",
+      "sourceId": "original-demo"
+    },
+    {
+      "id": "b10",
+      "x": 99,
+      "y": 180,
+      "w": 38,
+      "d": 47,
+      "h": 39,
+      "use": "office",
+      "confidence": "illustrative",
+      "sourceId": "original-demo"
+    },
+    {
+      "id": "b11",
+      "x": 185,
+      "y": 183,
+      "w": 37,
+      "d": 31,
+      "h": 18,
+      "use": "civic",
+      "confidence": "illustrative",
+      "sourceId": "original-demo"
+    }
+  ],
+  "parks": [
+    {
+      "id": "p1",
+      "x": 96,
+      "y": 48,
+      "w": 47,
+      "d": 19
+    },
+    {
+      "id": "p2",
+      "x": 177,
+      "y": 48,
+      "w": 49,
+      "d": 19
+    },
+    {
+      "id": "p3",
+      "x": 8,
+      "y": 46,
+      "w": 29,
+      "d": 22
+    },
+    {
+      "id": "p4",
+      "x": 178,
+      "y": 217,
+      "w": 48,
+      "d": 17
+    }
+  ],
+  "agents": [
+    {
+      "id": "a1",
+      "name": "Mica",
+      "color": "#f7b44b",
+      "node": [
+        80,
+        224
+      ],
+      "home": "b6"
+    },
+    {
+      "id": "a2",
+      "name": "Fern",
+      "color": "#9ad687",
+      "node": [
+        160,
+        224
+      ],
+      "home": "b7"
+    },
+    {
+      "id": "a3",
+      "name": "Sol",
+      "color": "#db8ec3",
+      "node": [
+        220,
+        160
+      ],
+      "home": "b1"
+    }
+  ],
+  "rooms": [
+    {
+      "id": "rm1",
+      "home": "b6",
+      "name": "Mica's fictional studio",
+      "w": 8,
+      "d": 7,
+      "items": [
+        {
+          "id": "bed",
+          "x": 1,
+          "y": 1,
+          "w": 2,
+          "d": 3,
+          "type": "bed"
+        },
+        {
+          "id": "desk",
+          "x": 5,
+          "y": 1,
+          "w": 2,
+          "d": 2,
+          "type": "desk"
+        },
+        {
+          "id": "plant",
+          "x": 6,
+          "y": 5,
+          "w": 1,
+          "d": 1,
+          "type": "plant"
+        }
+      ]
+    }
+  ]
+}
