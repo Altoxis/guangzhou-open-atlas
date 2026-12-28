@@ -21,7 +21,7 @@ npm run render
 npm run demo
 ```
 
-Open http://127.0.0.1:8844/demo/. The static demo also uses relative paths compatible with repository-subpath hosting. Rotate city, toggle the detailed art view/base view or day/night, select Mica/Fern/Sol and move the avatar along street masks; room furniture can move without collisions and local browser state persists. Click a building for its confidence/provenance. Preview an accepted contribution then test a deliberately bad one. It is a small **isometric city tile**, not an actual globe, persistent multiplayer server, autonomous agent navigation or surveyed Guangzhou replica.
+Open http://127.0.0.1:8844/demo/. The static demo also uses relative paths compatible with repository-subpath hosting. Rotate city, toggle the detailed art view/base view or day/night, select Mica/Fern/Sol and move the avatar along street masks; room furniture can move without collisions and local browser state persists. Click a building to zoom to its confidence/provenance and near façade detail; other buildings use the mid-detail family. Clear detail to restore the shared view. Preview an accepted contribution then test a deliberately bad one. It is a small **isometric city tile**, not an actual globe, persistent multiplayer server, autonomous agent navigation or surveyed Guangzhou replica.
 
 ## Contribute in minutes
 
@@ -37,7 +37,7 @@ Open http://127.0.0.1:8844/demo/. The static demo also uses relative paths compa
 
 Compile a reusable normalized packet: `node tools/compile-kit.js data/contribution-accepted.json`. See [ADAPTER.md](ADAPTER.md) for the planned private-side integration contract (not implemented).
 
-See [AGENTS.md](AGENTS.md), [STYLE.md](STYLE.md), [VISUAL_GUIDE.md](VISUAL_GUIDE.md), [DATA_AND_RELEASE.md](DATA_AND_RELEASE.md), [TASKS.md](TASKS.md), [CAMERA_REGISTRATION.md](CAMERA_REGISTRATION.md) (synthetic camera fit, six independent fixtures).
+See [AGENTS.md](AGENTS.md), [STYLE.md](STYLE.md), [FACADE_KITS.md](FACADE_KITS.md), [VISUAL_GUIDE.md](VISUAL_GUIDE.md), [DATA_AND_RELEASE.md](DATA_AND_RELEASE.md), [TASKS.md](TASKS.md), [CAMERA_REGISTRATION.md](CAMERA_REGISTRATION.md) (synthetic camera fit, six independent fixtures).
 The public contribution goal is a consistent world, not a collection of pasted models. Reusable kits beat one-off meshes. The schema, renderer and ownership gate are independent of any private app.
 
 ## Release status
