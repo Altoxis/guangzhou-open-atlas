@@ -1,9 +1,12 @@
 /* Original synthetic diorama renderer. Deterministic, with no external assets. */
-const Atlas=require('./atlas.js');
+(function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory(require('./atlas.js'));else root.AtlasHero=factory(root.Atlas);})(globalThis,function(Atlas){
 const esc=Atlas.clean;
-function hero(tile,style,night=false){
+function hero(tile,style,mode=false){
+ const night=typeof mode==="boolean"?mode:mode.night===true,turn=typeof mode==="object"?(Math.trunc(mode.turn||0)%4+4)%4:0;
  const errors=Atlas.validate(tile,style);if(errors.length)throw Error(errors.join('; '));const E=tile.extent;
- const P=(x,z,y=0)=>[800+(x-z)*2.6,155+(x+z)*1.36-y*3.05];
+ const R=(x,z)=>[[x,z],[E-z,x],[E-x,E-z],[z,E-x]][turn];
+ const P=(x,z,y=0)=>{const [a,b]=R(x,z);return [800+(a-b)*2.6,155+(a+b)*1.36-y*3.05]};
+ const depth=(x,z)=>{let [a,b]=R(x,z);return a+b};
  const s=(a)=>a.map(p=>P(...p).map(v=>v.toFixed(1)).join(',')).join(' ');
  const poly=(a,c,extra='')=>'<polygon points="'+s(a)+'" fill="'+c+'" '+extra+'/>';
  const line=(a,b,c,w=1,extra='')=>{const [x1,y1]=P(...a),[x2,y2]=P(...b);return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" stroke-width="'+w+'" '+extra+'/>'};
@@ -16,7 +19,7 @@ function hero(tile,style,night=false){
  // Floating display base, deliberately not a geographic globe.
  const base=bevel(-9,-9,E+18,E+18,0,6),lower=base.map(p=>[p[0],p[1],-11]);
  o+=poly(lower,'#273c45','opacity=".35" filter="url(#soft)"');
- for(let i=0;i<base.length;i++){const j=(i+1)%base.length,a=base[i],b=base[j];if((b[0]-a[0])-(b[1]-a[1])<0)o+=poly([lower[i],lower[j],b,a],i%2?'#536668':'#6a7b76')}
+ for(let i=0;i<base.length;i++){const j=(i+1)%base.length,a=base[i],b=base[j];if((R(b[0],b[1])[0]-R(a[0],a[1])[0])-(R(b[0],b[1])[1]-R(a[0],a[1])[1])<0)o+=poly([lower[i],lower[j],b,a],i%2?'#536668':'#6a7b76')}
  o+=poly(base,night?'#63716f':'#c4c2aa','stroke="#6b7d7b" stroke-width="2"');
  o+=plane(0,0,E,E,.1,night?'#596964':'#d0cbb6');
  // Plazas and site slabs give differentiated ground, preserving road/building footprint topology.
@@ -49,8 +52,8 @@ function hero(tile,style,night=false){
  function extrusion(plan,lo,hi,wall,roof,windows,kind,key){
   let result='',n=plan.length;
   for(let i=0;i<n;i++){let j=(i+1)%n,a=plan[i],b=plan[j],dx=b[0]-a[0],dz=b[1]-a[1];
-   if(dx-dz>=-1e-8)continue;
-   const span=Math.hypot(dx,dz),dark=dx<0?1:.82,c=night?mix(wall,'#263e48',.68):shade(wall,dark);
+   const A=R(a[0],a[1]),B=R(b[0],b[1]),rdx=B[0]-A[0],rdz=B[1]-A[1];if(rdx-rdz>=-1e-8)continue;
+   const span=Math.hypot(dx,dz),dark=rdx<0?1:.82,c=night?mix(wall,'#263e48',.68):shade(wall,dark);
    const edge=(t,y)=>[a[0]+dx*t/span,a[1]+dz*t/span,y];
    result+=poly([edge(0,lo),edge(span,lo),edge(span,hi),edge(0,hi)],c,'stroke="#60706d" stroke-width=".55"');
    if(windows&&span>3.1){
@@ -70,7 +73,7 @@ function hero(tile,style,night=false){
   return result
  }
  function building(b){
-  let cols=style.palette[b.use],key=b.id.split('').reduce((a,c)=>a+c.charCodeAt(0),0),baseH=Math.min(7,b.h*.24),shelf=b.use==='market'?2.1:b.use==='office'?2.5:1.8,topH=b.h-2.0;
+  let cols=style.palette[b.use],key=b.id.split('').reduce((a,c)=>a+c.charCodeAt(0),0),baseH=Math.min(7,b.h*.24),shelf=b.use==='market'?2.1:b.use==='office'?2.5:1.8,topH=b.h-2.0,roofBase=b.h-1.35;
   let o='<g data-feature="'+b.id+'"><title>'+esc(b.use+' | illustrative '+b.id)+'</title>';
   let base=bevel(b.x,b.y,b.w,b.d,0,Math.min(3,b.w/7,b.d/7));
   o+=extrusion(base,0,baseH,shade(cols[0],.87),cols[2],true,b.use,key);
@@ -79,19 +82,29 @@ function hero(tile,style,night=false){
    o+=extrusion(t,baseH,step,cols[0],cols[2],true,b.use,key);
    let inset=shelf+1.3,upper=bevel(b.x+inset,b.y+inset,b.w-2*inset,b.d-2*inset,0,.9);
    o+=extrusion(upper,step,topH,cols[0],cols[2],true,b.use,key);
-   o+=extrusion(upper,topH,b.h,shade(cols[0],.92),cols[2],false,b.use,key);
+   o+=extrusion(upper,topH,roofBase,shade(cols[0],.92),cols[2],false,b.use,key);
   }else{
    o+=extrusion(t,baseH,topH,cols[0],cols[2],true,b.use,key);
-   o+=extrusion(t,topH,b.h,shade(cols[0],.92),cols[2],false,b.use,key)
+   o+=extrusion(t,topH,roofBase,shade(cols[0],.92),cols[2],false,b.use,key)
   }
-  // Surface service pads inside roof height envelope, visual rooftop details.
-  const z=b.y+b.d*.36,x=b.x+b.w*.36,rw=b.w*.25,rd=b.d*.25;
-  for(let i=0;i<2;i++){const xx=x+i*rw*.52; o+=plane(xx,z,rw*.43,rd,b.h+.02,night?'#435c62':'#9daea5','stroke="#6d817d" stroke-width=".7"');for(let q=0;q<4;q++)o+=line([xx+.25,z+rd*(q+1)/5,b.h+.03],[xx+rw*.43-.25,z+rd*(q+1)/5,b.h+.03],night?'#849896':'#6e8580',.55)}
+  // Roof service vocabulary: low actual extrusions inside original height/footprint.
+  const z=b.y+b.d*.36,x=b.x+b.w*.34,rw=b.w*.30,rd=b.d*.27;
+  const count=b.use==='office'?3:b.use==='market'?2:1;
+  for(let i=0;i<count;i++){
+   const ww=rw/count*.82,xx=x+i*rw/count,zz=z+(b.use==='market'?((i%2)*.9):0),top=roofBase+(b.use==='market'?.45:1.30);
+   const plan=bevel(xx,zz,ww,rd,0,Math.min(.25,ww/5,rd/5));
+   o+=extrusion(plan,roofBase,top,b.use==='market'?'#597b7f':'#a0ada4',b.use==='market'?'#688d91':'#bdc7bd',false,b.use,key);
+   for(let q=0;q<4;q++)o+=line([xx+.18,zz+rd*(q+1)/5,top+.01],[xx+ww-.18,zz+rd*(q+1)/5,top+.01],night?'#7c9792':'#627d79',.65);
+  }
   return o+'</g>'
  }
- const things=[...tile.buildings.map(b=>({depth:b.x+b.y+(b.w+b.d)*.5,html:()=>building(b)})),...greenery.map(t=>({depth:t.x+t.z,html:()=>tree(t)}))].sort((a,b)=>a.depth-b.depth);for(const t of things)o+=t.html();
- for(const a of tile.agents){let [x,y]=P(...a.node,1.1);o+='<circle cx="'+x+'" cy="'+y+'" r="6" fill="'+a.color+'" stroke="#293c43" stroke-width="1.8"/><text x="'+x+'" y="'+(y-10)+'" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="600" fill="'+(night?'#f4eee0':'#244149')+'">'+esc(a.name)+'</text>'}
- o+='<text x="46" y="-28" font-family="sans-serif" font-size="30" letter-spacing="5" fill="'+(night?'#c6d8cc':'#2c4850')+'">JADE HARBOR</text><text x="48" y="3" font-family="sans-serif" font-size="16" fill="'+(night?'#abc6bd':'#4e6970')+'">A procedural city built by agents · fictional art-study tile</text><text x="46" y="900" font-family="sans-serif" font-size="14" fill="'+(night?'#a7c3ba':'#3f6168')+'">SYNTHETIC METRES   •   11 BUILDINGS   •   4 ROADS   •   3 AGENTS   •   NO REAL MAP DATA</text></svg>';
+ function agentGlyph(a){
+  const [x,y]=P(...a.node,0),[tx,ty]=P(...a.node,1.7);
+  return '<g data-agent="'+a.id+'"><ellipse cx="'+x+'" cy="'+y+'" rx="7" ry="3" fill="#26373a" opacity=".28"/><line x1="'+x+'" y1="'+y+'" x2="'+tx+'" y2="'+ty+'" stroke="'+a.color+'" stroke-width="3.5"/><circle cx="'+tx+'" cy="'+ty+'" r="5" fill="'+a.color+'" stroke="#293c43" stroke-width="1.4"/><text x="'+tx+'" y="'+(ty-8)+'" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="600" fill="'+(night?'#f4eee0':'#244149')+'">'+esc(a.name)+'</text></g>';
+ }
+ const things=[...tile.buildings.map(b=>({depth:depth(b.x+b.w*.5,b.y+b.d*.5),html:()=>building(b)})),...greenery.map(t=>({depth:depth(t.x,t.z),html:()=>tree(t)})),...tile.agents.map(a=>({depth:depth(...a.node),html:()=>agentGlyph(a)}))].sort((a,b)=>a.depth-b.depth);for(const t of things)o+=t.html();
+ o+='<text x="46" y="-28" font-family="sans-serif" font-size="30" letter-spacing="5" fill="'+(night?'#c6d8cc':'#2c4850')+'">JADE HARBOR</text><text x="48" y="3" font-family="sans-serif" font-size="16" fill="'+(night?'#abc6bd':'#4e6970')+'">A procedural city built by agents · fictional art-study tile</text><text x="46" y="900" font-family="sans-serif" font-size="14" fill="'+(night?'#a7c3ba':'#3f6168')+'">SYNTHETIC METRES   •   '+tile.buildings.length+' BUILDINGS   •   '+tile.roads.length+' ROADS   •   '+tile.agents.length+' AGENTS   •   NO REAL MAP DATA</text></svg>';
  return o
 }
-module.exports={hero};
+return {hero};
+});

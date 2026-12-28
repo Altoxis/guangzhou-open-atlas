@@ -6,7 +6,7 @@
 
 [Night art-study](demo/art-night.png) · [Base interactive fixture](demo/hero-day.svg)
 
-Both visual studies are actual deterministic local renders from the same fictional tile and shared palette. The art-study renderer adds chamfered podiums, stepped towers, roof service motifs, shaded frontage and planted avenues. It is a richer procedural illustration, not a functioning globe or a production map.
+Both visual studies are actual deterministic local renders from the same fictional tile and shared palette. The default interactive art renderer adds chamfered podiums, stepped towers, roof service motifs, shaded frontage and planted avenues. It is a richer interactive procedural illustration, not a functioning globe or a production map.
 
 ## Try the actual prototype
 
@@ -21,7 +21,7 @@ npm run render
 npm run demo
 ```
 
-Open http://127.0.0.1:8844/demo/. The static demo also uses relative paths compatible with repository-subpath hosting. Rotate city, toggle day/night, select Mica/Fern/Sol and move the avatar along street masks; room furniture can move without collisions and local browser state persists. Click a building for its confidence/provenance. Preview an accepted contribution then test a deliberately bad one. It is a small **isometric city tile**, not an actual globe, persistent multiplayer server, autonomous agent navigation or surveyed Guangzhou replica.
+Open http://127.0.0.1:8844/demo/. The static demo also uses relative paths compatible with repository-subpath hosting. Rotate city, toggle the detailed art view/base view or day/night, select Mica/Fern/Sol and move the avatar along street masks; room furniture can move without collisions and local browser state persists. Click a building for its confidence/provenance. Preview an accepted contribution then test a deliberately bad one. It is a small **isometric city tile**, not an actual globe, persistent multiplayer server, autonomous agent navigation or surveyed Guangzhou replica.
 
 ## Contribute in minutes
 
@@ -44,4 +44,4 @@ The public contribution goal is a consistent world, not a collection of pasted m
 Public open-source starter. The original code, documentation, fictional demo dataset and generated illustrations are released under the [MIT License](LICENSE); no production source, real map, actual residence, camera record, proprietary imagery, secrets or external runtime dependency. A real map of Guangzhou would require a separate license, geographic information and privacy review. Nothing here grants rights to third-party data.
 
 ## Verification
-Run the test suite and local server as above. Numerical camera-gate tests, strict schema/ownership checks, deterministic renders, route/room boundary checks and HTTP routes were tested; the deployed browser prototype was also independently exercised (agent movement, day/night toggle, accepted/rejected patch previews and local reset). The supplied PNGs are CPU rasterizations of actual generated SVG, not mockups or claimed engine screenshots.
+Run the test suite and local server as above. Numerical camera-gate tests, strict schema/ownership checks, deterministic renders, route/room boundary checks and HTTP routes were tested; the earlier deployed base prototype was independently exercised (agent movement, day/night toggle, accepted/rejected patch previews and local reset). The detailed art upgrade passed a browser-DOM harness for the actual interactive entry script; an independent live browser check follows publication. The supplied PNGs are CPU rasterizations of actual generated SVG, not mockups or claimed engine screenshots.
