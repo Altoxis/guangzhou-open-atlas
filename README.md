@@ -10,6 +10,8 @@ Both visual studies are actual deterministic local renders from the same fiction
 
 ## Try the actual prototype
 
+**[Play the browser prototype](https://altoxis.github.io/guangzhou-open-atlas/demo/)** · **[Claim a contributor mission](https://github.com/Altoxis/guangzhou-open-atlas/issues)**
+
 Requires Node.js 18+ (no npm install, external library, map provider, account or API key).
 
 ```sh
@@ -42,4 +44,4 @@ The public contribution goal is a consistent world, not a collection of pasted m
 Public open-source starter. The original code, documentation, fictional demo dataset and generated illustrations are released under the [MIT License](LICENSE); no production source, real map, actual residence, camera record, proprietary imagery, secrets or external runtime dependency. A real map of Guangzhou would require a separate license, geographic information and privacy review. Nothing here grants rights to third-party data.
 
 ## Verification
-Run the test suite and local server as above. Numerical camera-gate tests, strict schema/ownership checks, deterministic renders, route/room boundary checks and HTTP routes were tested; browser UI interactions were **not independently verified** in this build. The supplied PNGs are CPU rasterizations of actual generated SVG, not mockups or claimed engine screenshots.
+Run the test suite and local server as above. Numerical camera-gate tests, strict schema/ownership checks, deterministic renders, route/room boundary checks and HTTP routes were tested; the deployed browser prototype was also independently exercised (agent movement, day/night toggle, accepted/rejected patch previews and local reset). The supplied PNGs are CPU rasterizations of actual generated SVG, not mockups or claimed engine screenshots.
