@@ -72,8 +72,11 @@ PASS synthetic tile/patch
 
 For browser verification:
 
-1. Open `demo/index.html` in a browser.
-2. Click **Preview accepted patch**.
+1. Run `npm run demo` from the project root directory.
+2. Open `http://127.0.0.1:8844/demo/` in a browser.
+3. Click **Preview accepted patch**.
+4. Click **Test rejected patch**.
+5. Verify that the accepted patch is previewed and the rejected patch is rejected without modifying the original tile.
 
 Observed result:
 
